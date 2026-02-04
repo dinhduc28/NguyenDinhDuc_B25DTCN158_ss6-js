@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+//         Câu 1: Biến đổi và Kiểm tra dữ liệu
+// Yêu cầu: Cho một chuỗi tên học viên: "Quý, Nam, Lan, Hùng, Nam";
+// Nhiệm vụ:
+// Sử dụng phương thức phù hợp để chuyển chuỗi trên thành một mảng có tên là students.
+// Sử dụng một phương thức phù hợp để đảo ngược thứ tự các tên trong mảng students (Lưu ý: Phương thức này có làm thay đổi mảng gốc hay không?).
+// Kiểm tra xem tên "Lan" có tồn tại trong mảng hay không.
+// Nếu tồn tại sẽ in ra “Tên Lan tồn tại trong mảng”
+// Nếu không không sẽ in ra “Tên Lan không tồn tại trong mảng”
+// Tìm và in ra vị trí (index) đầu tiên của tên "Nam" trong mảng.
+
+let namePeople = "Quý, Nam, Lan, Hùng, Nam";
+let students = namePeople.split(", ");
+students.reverse();
+
+if (students.includes("Lan")) {
+    console.log("Tên Lan tồn tại trong mảng");
+} else {
+    console.log("Tên Lan không tồn tại trong mảng");
+}
+let indexNam = students.indexOf("Nam");
+console.log("Vị trí đầu tiên của Nam là:", indexNam);
+
+
+
+
+    </script>
+</body>
+</html>
