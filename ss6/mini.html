@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /**
+ * Mini Project: Hệ thống Quản trị Thư viện Nâng cao (Version 4.0)
+ * Phiên bản: KHÔNG dùng hàm
+ * Mục tiêu: Áp dụng Array Methods và các loại Vòng lặp
+ */
+
+// --- A. CHỨC NĂNG BẢO MẬT ---
+let attempts = 0;
+let isAuthenticated = false;
+const ADMIN_USER = "admin";
+const ADMIN_PASS = "12345";
+
+while (attempts < 3) {
+  let user = prompt("Tên đăng nhập:");
+  let pass = prompt("Mật khẩu:");
+
+  if (user === ADMIN_USER && pass === ADMIN_PASS) {
+    alert("Đăng nhập thành công!");
+    isAuthenticated = true;
+    break;
+  } else {
+    attempts++;
+    if (user !== ADMIN_USER) {
+      alert(`Sai tài khoản! Còn ${3 - attempts} lần thử.`);
+    } else {
+      alert(`Sai mật khẩu! Còn ${3 - attempts} lần thử.`);
+    }
+  }
+}
+
+if (!isAuthenticated) {
+  alert("Tài khoản đã bị khóa!");
+} else {
+  // --- B. KHỞI TẠO DỮ LIỆU ---
+  let libraries = ["Toán", "Văn", "Anh"];
+  let choice;
+
+  // --- C. MENU CHỨC NĂNG ---
+  do {
+    let menu = `--- HỆ THỐNG QUẢN TRỊ THƯ VIỆN 4.0 ---
+1. Nhập thêm lô sách mới
+2. Hiển thị danh sách sách
+3. Tìm kiếm sách
+4. Cập nhật tên sách
+5. Đảo ngược thứ tự kệ sách
+6. Nhập kho từ nguồn khác
+7. Thoát chương trình
+Vui lòng chọn (1-7):`;
+
+    choice = Number(prompt(menu));
+
+    switch (choice) {
+      case 1:
+        // CHỨC NĂNG 1: Nhập lô sách (split)
+        let input = prompt("Nhập danh sách tên sách (cách nhau bởi dấu phẩy):");
+        if (input) {
+          let newBooks = input.split(",");
+          let countAdded = 0;
+
+          for (let i = 0; i < newBooks.length; i++) {
+            let bookName = newBooks[i].trim();
+            if (bookName !== "") {
+              libraries.push(bookName);
+              countAdded++;
+            }
+          }
+          alert(`Đã thêm ${countAdded} cuốn sách.`);
+        }
+        break;
+
+      case 2:
+        // CHỨC NĂNG 2: Hiển thị danh sách (for...of)
+        console.clear();
+        console.log("--- DANH SÁCH SÁCH HIỆN CÓ ---");
+
+        if (libraries.length === 0) {
+          console.log("Thư viện trống.");
+        } else {
+          let stt = 1;
+          for (let book of libraries) {
+            console.log(`${stt}. ${book}`);
+            stt++;
+          }
+        }
+        alert("Danh sách đã in ra console (F12).");
+        break;
+
+      case 3:
+        // CHỨC NĂNG 3: Tìm kiếm (includes, indexOf)
+        let searchName = prompt("Nhập tên sách cần tìm:");
+        if (libraries.includes(searchName)) {
+          let index = libraries.indexOf(searchName);
+          alert(`Tìm thấy "${searchName}" tại vị trí index ${index}.`);
+        } else {
+          alert("Không tìm thấy sách.");
+        }
+        break;
+
+      case 4:
+        // CHỨC NĂNG 4: Cập nhật sách
+        let oldName = prompt("Nhập tên sách cần sửa:");
+        let foundIndex = libraries.indexOf(oldName);
+
+        if (foundIndex !== -1) {
+          let newName = prompt("Nhập tên mới:");
+          if (newName) {
+            libraries[foundIndex] = newName;
+            alert("Cập nhật thành công!");
+          }
+        } else {
+          alert("Sách không tồn tại.");
+        }
+        break;
+
+      case 5:
+        // CHỨC NĂNG 5: Đảo ngược (reverse, for...in)
+        libraries.reverse();
+        console.clear();
+        console.log("--- KỆ SÁCH SAU KHI ĐẢO NGƯỢC ---");
+
+        for (let index in libraries) {
+          console.log(`Index ${index}: ${libraries[index]}`);
+        }
+        alert("Đã đảo ngược kệ sách.");
+        break;
+
+      case 6:
+        // CHỨC NĂNG 6: Gộp kho (concat)
+        let externalLibrary = ["Sách Kỹ Năng", "Truyện Tranh"];
+        libraries = libraries.concat(externalLibrary);
+        alert("Gộp kho thành công!");
+        break;
+
+      case 7:
+        alert("Hẹn gặp lại!");
+        break;
+
+      default:
+        alert("Lựa chọn không hợp lệ!");
+        break;
+    }
+  } while (choice !== 7);
+}
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+//         Câu 2: So sánh hiệu quả vòng lặp
+// Yêu cầu: Cho mảng chứa giá tiền sau: [100, 200, 300, 400];
+// Nhiệm vụ:
+// Sử dụng vòng lặp for...of để duyệt qua mảng và in ra trực tiếp giá trị của từng phần tử.
+// Sử dụng vòng lặp for...in để duyệt qua mảng và in ra vị trí (index) của từng phần tử.
+// Sử dụng vòng lặp for truyền thống để tính tổng các phần tử trong mảng nhưng chỉ tính các phần tử ở vị trí index chẵn (0, 2, ...).
+
+
+const numbers = [100, 200, 300, 400];
+
+
+for (let value of numbers) {
+    console.log("Giá trị:", value);
+}
+
+
+for (let index in numbers) {
+    console.log("Vị trí (index):", index);
+}
+
+
+let total = 0;
+for (let i = 0; i < numbers.length; i++) {
+    if (i % 2 === 0) {
+        total += numbers[i];
+    }
+}
+console.log("Tổng các phần tử ở index chẵn:", total);
+
+    </script>
+</body>
+</html>
